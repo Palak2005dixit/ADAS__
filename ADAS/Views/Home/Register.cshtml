@@ -1,0 +1,51 @@
+﻿@model ADAS.Models.User
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/register.css" />
+
+<div class="register-page">
+
+    <div class="register-card">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <img src="~/image/logo.jpeg" class="company-logo" />
+        </div>
+
+        <!-- TITLE -->
+        <h2 class="title">
+            Register<br />
+            <span class="small-text">Create your account</span>
+        </h2>
+
+        <!-- FORM -->
+        <form asp-action="Register" method="post">
+
+            <div class="form-group">
+                <input asp-for="UserId" class="input-box" placeholder="Enter User ID" />
+            </div>
+
+            <div class="form-group">
+                <input asp-for="Password" type="password" class="input-box" placeholder="Enter Password" />
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Register
+            </button>
+
+        </form>
+
+        <!-- LOGIN LINK -->
+        <div class="login-link">
+            <a asp-controller="Home" asp-action="Login">
+                Already have account? Login
+            </a>
+        </div>
+
+    </div>
+
+</div>

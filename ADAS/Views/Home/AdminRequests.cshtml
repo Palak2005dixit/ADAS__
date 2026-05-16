@@ -1,0 +1,36 @@
+﻿
+@{
+    ViewData["Title"] = "AdminRequests";
+}
+
+
+@model List<ADAS.Models.ForgotPasswordRequest>
+
+<h2>Forgot Password Requests</h2>
+
+<table class="table">
+
+    <tr>
+        <th>UserId</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.UserId</td>
+            <td>@item.RequestDate</td>
+            <td>@(item.IsResolved ? "Done" : "Pending")</td>
+
+            <td>
+                <a asp-action="ResetPassword" asp-route-id="@item.Id"
+                       class="btn btn-success">
+                    Reset Password
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>

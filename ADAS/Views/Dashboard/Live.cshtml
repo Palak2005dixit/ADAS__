@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Live Cameras";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<!-- TOP STATUS BAR -->
+<div class="top-status">
+    <div class="status-box online">
+        Online Cameras: <span id="onlineCount">0</span>
+    </div>
+    <div class="status-box offline">
+        Offline Cameras: <span id="offlineCount">0</span>
+    </div>
+</div>
+
+<!-- CAMERA GRID -->
+<div class="camera-grid">
+
+    <div class="camera-card" data-status="online">
+        <div class="cam-header">
+            <span>Camera 1</span>
+            <span class="live-label">LIVE</span>
+        </div>
+        <iframe src="http://localhost:5000/video1" class="cam"></iframe>
+    </div>
+
+    <div class="camera-card" data-status="online">
+        <div class="cam-header">
+            <span>Camera 2</span>
+            <span class="live-label">LIVE</span>
+        </div>
+        <iframe src="http://localhost:5000/video2" class="cam"></iframe>
+    </div>
+
+    <div class="camera-card offline" data-status="offline">
+        <div class="cam-header">
+            <span>Camera 3</span>
+            <span class="offline-label">OFFLINE</span>
+        </div>
+        <div class="cam offline-screen">No Signal</div>
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+@section Scripts {
+    <script>
+        function updateCameraCount() {
+            let online = document.querySelectorAll('[data-status="online"]').length;
+            let offline = document.querySelectorAll('[data-status="offline"]').length;
+
+            document.getElementById("onlineCount").innerText = online;
+            document.getElementById("offlineCount").innerText = offline;
+        }
+
+        updateCameraCount();
+    </script>
+}

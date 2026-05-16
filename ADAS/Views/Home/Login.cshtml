@@ -1,0 +1,80 @@
+﻿@model ADAS.Models.User
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+
+}
+
+<link rel="stylesheet" href="~/css/login.css" />
+
+<div class="login-container">
+
+    <!-- LEFT VIDEO SECTION -->
+
+    <div class="left-section">
+        <video autoplay muted loop class="video-bg">
+            <source src="~/video/video.mp4" type="video/mp4">
+            </video>
+        </div>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+
+        <div class="right-section">
+
+            <div class="login-card">
+
+                <div class="logo">
+                    <img src="~/image/logo.jpeg" class="company-logo" />
+                </div>
+
+                <h2 class="login-title">
+                    Login<br />
+                    <span class="small-text">to</span><br />
+                    Advanced Driver Advisory System
+                </h2>
+
+                <form asp-controller="Home" asp-action="Login" method="post">
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="form-group">
+                        <label asp-for="UserId"></label>
+                        <input asp-for="UserId" class="input-box" placeholder="Enter User ID" />
+                        <span asp-validation-for="UserId" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Password"></label>
+                        <input asp-for="Password" type="password" class="input-box" placeholder="Enter Password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="button-row">
+
+                        <button type="submit" class="login-btn">
+                            Login
+                        </button>
+
+                        <button type="reset" class="clear-btn">
+                            Clear
+                        </button>
+
+                    </div>
+
+                    <div class="forgot">
+                        <a asp-controller="Home" asp-action="ForgotPassword">Forgot Password?</a>
+                    </div>
+
+                <div class="Register">
+                    <a asp-controller="Home" asp-action="Register">Register </a>
+                </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>

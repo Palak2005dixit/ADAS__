@@ -1,0 +1,22 @@
+﻿
+@{
+    ViewData["Title"] = "Events";
+}
+
+@{
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div id="map" style="height:500px;"></div>
+
+<link rel="stylesheet" href="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.15.0/maps/maps.css">
+<script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.15.0/maps/maps-web.min.js"></script>
+
+<script>
+    var map = tt.map({
+    key: 'YOUR_KEY',
+    container: 'map',
+    center: [77.2090, 28.6139],
+    zoom: 10
+    });
+</script>

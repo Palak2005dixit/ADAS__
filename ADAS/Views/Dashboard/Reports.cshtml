@@ -1,0 +1,62 @@
+﻿
+@model IEnumerable<ADAS.Models.DeviceTracking>
+
+@{
+    ViewData["Title"] = "Reports";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="report-header">
+    <div>
+        <h2>Vehicle Reports</h2>
+        <p>Advanced Driver Advisory System Monitoring</p>
+    </div>
+
+    <div class="report-actions">
+        <input type="text" id="searchInput" placeholder="Search Vehicle..." class="search-box" />
+
+        <button class="export-btn">
+            <i class="fa fa-download"></i> Export
+        </button>
+    </div>
+</div>
+
+
+<!-- REPORT CARDS -->
+<div class="report-summary">
+
+    <div class="summary-card blue">
+        <i class="fa fa-car"></i>
+        <div>
+            <h3>@Model.Count()</h3>
+            <p>Total Records</p>
+        </div>
+    </div>
+
+    <div class="summary-card green">
+        <i class="fa fa-road"></i>
+        <div>
+            <h3>320 KM</h3>
+            <p>Total Distance</p>
+        </div>
+    </div>
+
+    <div class="summary-card red">
+        <i class="fa fa-triangle-exclamation"></i>
+        <div>
+            <h3>18</h3>
+            <p>Total Violations</p>
+        </div>
+    </div>
+
+    <div class="summary-card orange">
+        <i class="fa fa-video"></i>
+        <div>
+            <h3>10</h3>
+            <p>Active Cameras</p>
+        </div>
+    </div>
+
+</div>
+
+

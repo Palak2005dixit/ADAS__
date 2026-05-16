@@ -1,0 +1,121 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<h2>Dashboard Overview</h2>
+
+<!-- ================= CARDS ================= -->
+<div class="cards-row">
+
+    <div class="card small">
+        <h4>Vehicles</h4>
+        <h2>42</h2>
+    </div>
+
+    <div class="card small">
+        <h4>Cameras</h4>
+        <h2>10</h2>
+    </div>
+
+    <div class="card small">
+        <h4>Violations</h4>
+        <h2>18</h2>
+    </div>
+
+    <div class="card small">
+        <h4>Events</h4>
+        <h2>25</h2>
+    </div>
+
+    <div class="card small">
+        <h4>Distance</h4>
+        <h2>1250 km</h2>
+    </div>
+
+</div>
+
+
+<div class="charts-row">
+
+    <div class="chart-card">
+        <h3>Distance Per Day</h3>
+        <canvas id="barChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Issue Distribution</h3>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+</div>
+
+<!-- ================= LINE CHART ================= -->
+<div class="line-row">
+    <div class="chart-card half">
+        <h3>Events & Violations Trend</h3>
+        <canvas id="lineChart"></canvas>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // BAR
+        new Chart(document.getElementById('barChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+                datasets: [{
+                    label: 'Distance (km)',
+                    data: [120,150,180,200,170,220,250],
+                    backgroundColor: '#007bff'
+                }]
+            }
+        });
+
+        // PIE
+       new Chart(document.getElementById('pieChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Cracks','Potholes','Speed','Seatbelt','Other'],
+        datasets: [{
+            data: [20,30,25,10,15],
+            backgroundColor: ['#6c757d','#007bff','#ffc107','#dc3545','#28a745']
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,  
+        plugins: {
+            legend: {
+                position: 'bottom'   
+            }
+        }
+    }
+});
+
+        // LINE
+        new Chart(document.getElementById('lineChart'), {
+            type: 'line',
+            data: {
+                labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+                datasets: [
+                    {
+                        label: 'Events',
+                        data: [10,15,12,18,20,22,25],
+                        borderColor: '#28a745',
+                        fill: false
+                    },
+                    {
+                        label: 'Violations',
+                        data: [5,8,6,10,12,14,18],
+                        borderColor: '#dc3545',
+                        fill: false
+                    }
+                ]
+            }
+        });
+    </script>
+}
